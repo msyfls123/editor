@@ -6,6 +6,12 @@ import { TabIndentationPlugin } from '@lexical/react/LexicalTabIndentationPlugin
 import { useMemo, type ReactNode } from 'react'
 
 import { TableToolbarPlugin } from '@/editor/plugins/TableToolbarPlugin'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion'
 import { createEditorExtension } from './extension'
 import { ImageProvider } from './contexts/Image'
 import { Toolbar } from './toolbar'
@@ -46,11 +52,18 @@ export function EditorInner({ initialEditorState, onSave, toolbarExtra, hmrId }:
             />
             <TabIndentationPlugin maxIndent={7} />
             <TableToolbarPlugin />
-            <ExtensionComponent
-              viewClassName='overflow-x-auto'
-              lexical:extension={TreeViewExtension}
-            />
           </div>
+          <Accordion className="mb-2 rounded-md border bg-slate-50/60 px-3">
+            <AccordionItem value="tree-view" className="border-b-0">
+              <AccordionTrigger className="py-2">Tree view</AccordionTrigger>
+              <AccordionContent className="pb-3">
+                <ExtensionComponent
+                  viewClassName='overflow-x-auto'
+                  lexical:extension={TreeViewExtension}
+                />
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
       </ImageProvider>
     </LexicalExtensionComposer>
